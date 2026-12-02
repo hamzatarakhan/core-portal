@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Phone, Mail, Upload, FileText, ArrowRight, Check, CircleDot, Plus, Pencil, Trash2, FileSpreadsheet, X, Save, AlertCircle, Eye, EyeOff, Paperclip, FileImage, File as FileIcon, Edit2, MapPin, Network, ListTree, Banknote, HandCoins, Target, CircleCheck, Sigma, Layers, Split, UserRound, UsersRound, Building2, ChevronsDown, Briefcase, Package, Ticket, CalendarCheck, Laptop } from 'lucide-react';
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Phone, Mail, Upload, FileText, ArrowRight, Check, CircleDot, Plus, Pencil, Trash2, FileSpreadsheet, X, Save, AlertCircle, Eye, EyeOff, Paperclip, FileImage, File as FileIcon, Edit2, MapPin, Network, ListTree, MessageSquareText, Banknote, HandCoins, Target, CircleCheck, Sigma, Layers, Split, UserRound, UsersRound, Building2, ChevronsDown, Briefcase, Package, Ticket, CalendarCheck, Laptop } from 'lucide-react';
 import MainContainer from '../../imports/MainContainer-222-488';
 
 // ── Status Segmented Control ──
@@ -1374,7 +1374,7 @@ function MemberFormFields({ name, disabled, showOrganization = true }: { name: s
           ? <TextField label="Member Code" value="5456589" disabled />
           : <ReadonlyField label="Member Code" value="5456589" />}
         <TextField label="Name" value="aaaz" disabled={disabled} />
-        <TextField label="Phone" value="966554444443" disabled={disabled} />
+        <PhoneField value="966554444443" disabled={disabled} />
         <TextField label="Email" value="ss@gmail.com" disabled={disabled} />
       </div>
 
@@ -1459,6 +1459,38 @@ function TextField({ label, value = '', type = 'text', disabled }: { label: stri
         className={`${inputCls} disabled:bg-[#f5f5f5] disabled:text-[rgba(0,11,37,0.4)] disabled:cursor-not-allowed`}
         defaultValue={value}
       />
+    </FormField>
+  );
+}
+
+// Phone number with two quick actions: call and SMS. The actions stay usable even when the field itself is read-only.
+function PhoneField({ value: initial, disabled }: { value: string; disabled?: boolean }) {
+  const [value, setValue] = useState(initial);
+  const number = value.replace(/[^\d+]/g, '');
+  // Small ghost buttons that live inside the field, on its right edge.
+  const actionCls =
+    'h-7 w-7 rounded-[4px] bg-black/5 text-[#000000] flex items-center justify-center transition-colors hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:hover:bg-white/20 ' +
+    (number ? '' : 'pointer-events-none opacity-40');
+  return (
+    <FormField label="Phone">
+      <div className="relative">
+        <input
+          type="tel"
+          disabled={disabled}
+          value={value}
+          onChange={e => setValue(e.target.value)}
+          className={`${inputCls} pr-[76px] disabled:bg-[#f5f5f5] disabled:text-[rgba(0,11,37,0.4)] disabled:cursor-not-allowed`}
+        />
+        <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+          <span className="mr-1 h-4 w-px bg-[#e2e8f0]" aria-hidden="true" />
+          <a href={`tel:${number}`} title="Call" aria-label={`Call ${number}`} className={actionCls}>
+            <Phone size={15} />
+          </a>
+          <a href={`sms:${number}`} title="Send SMS" aria-label={`Send SMS to ${number}`} className={actionCls}>
+            <MessageSquareText size={15} />
+          </a>
+        </div>
+      </div>
     </FormField>
   );
 }
